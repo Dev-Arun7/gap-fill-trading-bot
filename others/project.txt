@@ -1,0 +1,272 @@
+# Gap Fill Trading Bot
+
+## 1. Project Overview
+
+Build a Python-based automated intraday trading bot for the Indian stock market using the Dhan API.
+
+The bot will monitor all 50 Nifty 50 stocks, identify the stock with the largest opening gap, and take a trade in the opposite direction, expecting the price to return to the previous trading day's closing price.
+
+The main objective is to develop a working, reliable trading system and objectively evaluate whether this strategy can be profitable after all trading costs.
+
+This is an experimental project. Profitability is not assumed.
+
+## 2. Main Objectives
+
+- Connect Python with the Dhan Trading API.
+- Retrieve market data for all 50 Nifty stocks.
+- Identify opening gaps automatically.
+- Select the stock with the largest absolute gap.
+- Execute the gap-fill strategy.
+- Manage open positions and exits.
+- Store trading data and results.
+- Backtest the strategy and evaluate performance.
+- Run paper trading before real-money execution.
+- Build a reliable automated system that can be extended later.
+
+## 3. Initial Trading Strategy
+
+### Stock Selection
+
+- Monitor all 50 Nifty 50 stocks.
+- Use the previous trading day's official closing price.
+- Identify the current day's opening price.
+- Calculate the opening gap percentage for each stock.
+
+Formula:
+
+Gap % = ((Today's Open - Previous Close) / Previous Close) × 100
+
+Select the stock with the largest absolute gap percentage.
+
+### Trade Direction
+
+- Gap-up: SELL (intraday short).
+- Gap-down: BUY.
+
+### Entry Timing
+
+- Prepare the bot before 9:15 AM.
+- Prepare the Nifty 50 stock list and previous closing prices in advance.
+- Use the actual opening price to calculate the final gaps.
+- Select the stock with the largest absolute gap.
+- Submit the entry order immediately when the required opening data becomes available.
+
+The initial objective is to enter as close to 9:15 AM as technically possible.
+
+The actual execution time and price must be recorded.
+
+### Target
+
+The previous trading day's closing price.
+
+- BUY trade: Exit when price reaches the previous close.
+- SELL trade: Exit when price reaches the previous close.
+
+### Initial Position Size
+
+₹2,000 per trade.
+
+Quantity will be calculated based on the selected stock's entry price, subject to valid lot/quantity rules and available funds.
+
+### Trade Frequency
+
+Maximum one trade per trading day.
+
+### Stop-Loss
+
+Not finalised.
+
+A suitable stop-loss rule must be researched and tested before enabling live trading.
+
+## 4. Technology Stack
+
+### Initial technologies
+
+- Python 3.13+
+- Dhan API
+- Requests
+- Python-dotenv
+- Pandas
+
+### Planned technologies
+
+- PostgreSQL: Store market data, trades and performance results.
+- Matplotlib: Visualise strategy performance and trading behaviour.
+
+We will add other technologies only when they solve an actual project requirement.
+
+## 5. Initial Project Structure
+
+Keep the project simple initially.
+
+```text
+GapBot/
+├── main.py
+├── dhan.py
+├── strategy.py
+├── .env
+├── .gitignore
+├── requirements.txt
+└── README.md
+```
+
+Responsibilities:
+
+- `main.py`: Main application entry point.
+- `dhan.py`: Dhan API authentication and communication.
+- `strategy.py`: Gap calculations, stock selection and trading rules.
+- `.env`: Private API credentials.
+- `requirements.txt`: Python dependencies.
+
+We can create additional modules as the project grows.
+
+## 6. Development Roadmap
+
+### Phase 1: API Connection
+
+- [x] Create GitHub repository.
+- [x] Create Python virtual environment.
+- [x] Create `.env` and `.gitignore`.
+- [x] Initialise Git and connect GitHub.
+- [x] Install required Python packages.
+- [ ] Implement Dhan authentication.
+- [ ] Obtain and validate access token.
+- [ ] Test API communication.
+
+### Phase 2: Market Data
+
+- [ ] Understand Dhan market data APIs.
+- [ ] Obtain Nifty 50 stock symbols and security IDs.
+- [ ] Retrieve previous trading day's closing prices.
+- [ ] Retrieve opening prices and live market data.
+- [ ] Verify data accuracy and API delays.
+- [ ] Handle missing or delayed market data.
+
+### Phase 3: Gap Calculation
+
+- [ ] Calculate opening gap percentages.
+- [ ] Rank all 50 stocks by absolute gap percentage.
+- [ ] Identify the largest gap.
+- [ ] Determine BUY or SELL direction.
+- [ ] Handle ties, missing data and unusual market conditions.
+
+### Phase 4: Strategy Implementation
+
+- [ ] Implement the entry logic.
+- [ ] Implement target calculation.
+- [ ] Research and implement stop-loss.
+- [ ] Calculate quantity using the ₹2,000 position value.
+- [ ] Handle order placement and execution status.
+- [ ] Handle rejected, pending and partially filled orders.
+- [ ] Prevent duplicate trades.
+
+### Phase 5: Trade Management
+
+- [ ] Monitor the open position.
+- [ ] Monitor target and stop-loss.
+- [ ] Implement exit logic.
+- [ ] Handle API failures and connection interruptions.
+- [ ] Implement an emergency exit mechanism.
+- [ ] Ensure positions are not unintentionally carried overnight.
+
+### Phase 6: Database and Reporting
+
+- [ ] Integrate PostgreSQL.
+- [ ] Store selected stocks and opening gaps.
+- [ ] Store entry and exit prices.
+- [ ] Store timestamps and order statuses.
+- [ ] Store gross and net P&L.
+- [ ] Generate daily and overall performance reports.
+
+### Phase 7: Testing and Evaluation
+
+- [ ] Backtest using the most recent three years of historical data.
+- [ ] Compare BUY and SELL performance.
+- [ ] Analyse gap size and gap direction.
+- [ ] Analyse target hit rate.
+- [ ] Analyse stop-loss frequency.
+- [ ] Analyse maximum drawdown.
+- [ ] Include brokerage, taxes, exchange charges and slippage.
+- [ ] Compare expected entry prices with actual executable prices.
+- [ ] Test the strategy using live market data without placing real orders.
+
+### Phase 8: Live Testing
+
+- [ ] Complete paper trading.
+- [ ] Verify order execution behaviour.
+- [ ] Test failure and recovery scenarios.
+- [ ] Review applicable broker and exchange algo-trading requirements.
+- [ ] Enable real orders only after all safety checks are implemented.
+- [ ] Start with controlled, small exposure.
+
+## 7. Important Technical Requirements
+
+The bot must be designed to handle:
+
+- API authentication and token expiry.
+- Network interruptions.
+- Missing or delayed market data.
+- Incorrect or incomplete stock data.
+- Order rejection.
+- Partial order execution.
+- Duplicate order prevention.
+- Unexpected application crashes.
+- Incorrect position quantities.
+- Failed exit orders.
+
+Never assume that an order was executed simply because an API request was successful. Always verify the actual order and position status.
+
+## 8. Project Safety Rules
+
+- Never commit API credentials to GitHub.
+- Never expose API secrets or access tokens.
+- Never place real orders during initial development.
+- Never enable live trading without a tested stop-loss and exit mechanism.
+- Verify available funds and quantity before placing orders.
+- Always verify actual positions with Dhan.
+- Account for all trading costs.
+- Stop trading if critical data or API checks fail.
+
+## 9. Working and Learning Approach
+
+The development process should follow these rules:
+
+1. Build one feature at a time.
+2. Explain concepts using simple English.
+3. Explain why a feature is needed before implementing it.
+4. Prefer simple, readable Python code.
+5. Avoid unnecessary frameworks and complicated architecture.
+6. Preserve existing variable names when correcting code.
+7. Test meaningful changes before moving forward.
+8. Do not skip important implementation details.
+9. Do not assume that a strategy is profitable without evidence.
+10. Explain technical problems and their actual causes.
+
+The goal is not just to create code. The goal is to understand, build, test and maintain a real-world automated trading system.
+
+## 10. Future Possibilities
+
+After the initial system works reliably, we may consider:
+
+- A Django dashboard for monitoring trades.
+- Advanced performance analytics.
+- Additional trading strategies.
+- Strategy comparison and optimisation.
+- Better risk management.
+- Automated daily reports.
+
+These are future improvements, not initial requirements.
+
+## 11. Final Project Goal
+
+Build a reliable Python-based automated trading system that can:
+
+1. Collect market data.
+2. Identify the largest Nifty 50 opening gap.
+3. Execute the gap-fill strategy.
+4. Manage the position.
+5. Exit according to predefined rules.
+6. Record every trade.
+7. Analyse its performance objectively.
+
+**The priority is correctness, reliability and risk control before profitability or complexity.**
